@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Report Status - Road Damage Reporting System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo">Road Damage Reporting System</div>
+        <ul class="nav-links">
+            <li><a href="./">Home</a></li>
+            <li><a href="report.html">Report Damage</a></li>
+            <li><a href="map.html">Map</a></li>
+            <li><a href="status.html" class="active">Status</a></li>
+            <li><a href="admin.html">Admin</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="hero-section">
+    <div class="login-container" style="width: 80%; max-width: 800px;">
+        <h2>Your Complaint Status</h2>
+        <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+            <thead>
+                <tr style="border-bottom: 2px solid #e2e8f0;">
+                    <th style="padding: 12px; text-align: left;">Complaint ID</th>
+                    <th style="padding: 12px; text-align: left;">Image</th>
+                    <th style="padding: 12px; text-align: left;">Road Type</th>
+                    <th style="padding: 12px; text-align: left;">Location</th>
+                    <th style="padding: 12px; text-align: left;">Date</th>
+                    <th style="padding: 12px; text-align: left;">Status</th>
+                </tr>
+            </thead>
+            <tbody id="status-table-body">
+                <tr>
+                    <td colspan="5" style="padding: 40px; text-align: center; color: #94a3b8; font-style: italic;">
+                        Checking for reports...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-storage.js"></script>
+    <!-- Application Script -->
+    <script type="module" src="script.js"></script>
+</body>
+</html>

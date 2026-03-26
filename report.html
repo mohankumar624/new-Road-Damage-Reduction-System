@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Report Damage - Road Damage Reporting System</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo">Road Damage Reporting System</div>
+        <ul class="nav-links">
+            <li><a href="./">Home</a></li>
+            <li><a href="report.html" class="active">Report Damage</a></li>
+            <li><a href="map.html">Map</a></li>
+            <li><a href="status.html">Status</a></li>
+            <li><a href="admin.html">Admin</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="hero-section">
+    <div class="login-container">
+        <h2>Upload Road Damage</h2>
+        <form>
+            <label>Upload Image</label>
+            <div class="file-upload">
+                <input type="file" id="damage-image" accept="image/*" hidden>
+                <label for="damage-image" class="file-label">Choose Image</label>
+            </div>
+            <div class="file-upload">
+                <input type="file" id="damage-camera-image" accept="image/*" capture="environment" hidden>
+                <label for="damage-camera-image" class="file-label">Take Photo (Camera)</label>
+            </div>
+            <div id="image-preview-container" style="display: none; margin-bottom: 20px; text-align: center;">
+                <img id="image-preview" src="" alt="Damage Preview" style="max-width: 100%; max-height: 250px; border-radius: 8px; border: 1px solid #cbd5e1; box-shadow: var(--glass-shadow);">
+            </div>
+            
+            <label for="road-type">Road Type</label>
+            <select id="road-type" style="width: 100%; padding: 12px; margin-bottom: 20px; border-radius: 8px; border: 1px solid #cbd5e1; font-family: inherit;">
+                <option value="highway">Highway</option>
+                <option value="main-road">Main Road</option>
+                <option value="small-street">Small Street</option>
+            </select>
+            
+            <label>Location</label>
+            <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                <input type="text" id="manual-location" placeholder="Manual address (optional)" style="flex: 1; margin-bottom: 0;">
+                <button type="button" id="locate-me-btn" class="signin" style="padding: 10px 15px; width: auto; font-size: 14px;">Locate Me</button>
+            </div>
+            
+            <div id="report-map" style="height: 200px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #cbd5e1; display: none;"></div>
+            
+            <!-- Hidden inputs for coordinates -->
+            <input type="hidden" id="latitude">
+            <input type="hidden" id="longitude">
+
+            <label>Description</label>
+            <textarea id="description" placeholder="Describe the damage..." style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #cbd5e1; height: 100px; margin-bottom: 20px; font-family: inherit;"></textarea>
+            
+            <button type="button" id="submit-report-btn" class="cta-button" style="width: 100%;">Submit Report</button>
+        </form>
+    </div>
+</main>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-storage.js"></script>
+    <!-- Application Script -->
+    <script type="module" src="script.js"></script>
+</body>
+</html>
